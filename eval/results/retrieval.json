@@ -1,0 +1,22 @@
+{
+  "vecteur": {
+    "hit@5": 0.933,
+    "mrr": 0.747,
+    "n": 30
+  },
+  "bm25": {
+    "hit@5": 0.9,
+    "mrr": 0.739,
+    "n": 30
+  },
+  "hybride": {
+    "hit@5": 0.967,
+    "mrr": 0.883,
+    "n": 30
+  },
+  "seuil_refus": {
+    "min_score": 0.3,
+    "refus_corrects_hors_corpus": 0.875,
+    "refus_a_tort_dans_corpus": 0.0
+  }
+}

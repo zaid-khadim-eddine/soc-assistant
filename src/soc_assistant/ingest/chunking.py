@@ -138,8 +138,7 @@ def chunk_all(techniques: list[Technique], max_words: int = MAX_WORDS) -> list[C
 def save_chunks(chunks: list[Chunk], path: Path = CHUNKS_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        for c in chunks:
-            f.write(c.model_dump_json() + "\n")
+        f.writelines(c.model_dump_json() + "\n" for c in chunks)
 
 
 def load_chunks(path: Path = CHUNKS_PATH) -> list[Chunk]:

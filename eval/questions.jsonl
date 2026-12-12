@@ -1,0 +1,38 @@
+{"question": "How can an attacker dump credentials from the memory of the LSASS process?", "expected": ["T1003.001"]}
+{"question": "How do I detect a process opening a handle to lsass.exe?", "expected": ["T1003.001"]}
+{"question": "An adversary tries many passwords against one account until one works", "expected": ["T1110"]}
+{"question": "Trying a single common password against many different accounts", "expected": ["T1110.003"]}
+{"question": "Attackers log in with legitimate stolen account credentials", "expected": ["T1078"]}
+{"question": "Malicious PowerShell scripts executed with an encoded command", "expected": ["T1059.001", "T1027.010"]}
+{"question": "Obfuscating command lines to evade detection", "expected": ["T1027.010", "T1027"]}
+{"question": "Creating a new Windows service to keep persistence", "expected": ["T1543.003"]}
+{"question": "Clearing the Windows Security event log to hide activity", "expected": ["T1685.005"]}
+{"question": "Lateral movement using Remote Desktop Protocol", "expected": ["T1021.001"]}
+{"question": "Phishing email with a malicious attachment", "expected": ["T1566.001"]}
+{"question": "Ransomware encrypting files on the network", "expected": ["T1486"]}
+{"question": "Using scheduled tasks to run malware at a specific time", "expected": ["T1053.005"]}
+{"question": "Adding a program to the registry Run keys to start at logon", "expected": ["T1547.001"]}
+{"question": "Injecting code into the address space of another process", "expected": ["T1055"]}
+{"question": "Command and control traffic hidden in HTTP or HTTPS", "expected": ["T1071.001"]}
+{"question": "Exploiting a vulnerability in an internet-facing web server", "expected": ["T1190"]}
+{"question": "Creating a new local account to maintain access", "expected": ["T1136.001"]}
+{"question": "Requesting Kerberos service tickets to crack service account passwords offline", "expected": ["T1558.003"]}
+{"question": "Authenticating with a stolen NTLM password hash instead of the password", "expected": ["T1550.002"]}
+{"question": "Abusing directory replication to get password data from a domain controller", "expected": ["T1003.006"]}
+{"question": "Executing commands remotely through Windows Management Instrumentation", "expected": ["T1047"]}
+{"question": "Using rundll32 to execute malicious DLL code", "expected": ["T1218.011"]}
+{"question": "Downloading additional tools from an external server onto a compromised host", "expected": ["T1105"]}
+{"question": "Scanning the network to find services running on remote hosts", "expected": ["T1046"]}
+{"question": "Uploading stolen data to a cloud storage service", "expected": ["T1567.002"]}
+{"question": "A user opens a malicious executable file", "expected": ["T1204.002"]}
+{"question": "Disabling or modifying security tools and antivirus", "expected": ["T1685"]}
+{"question": "Poisoning LLMNR and NBT-NS responses to capture hashes", "expected": ["T1557.001"]}
+{"question": "Naming malware like a legitimate system binary to blend in", "expected": ["T1036.005"]}
+{"question": "What is the best recipe for a chocolate cake?", "expected": []}
+{"question": "Who won the football world cup in 2018?", "expected": []}
+{"question": "How do I configure a Wi-Fi router for gaming?", "expected": []}
+{"question": "What is the capital of Australia?", "expected": []}
+{"question": "Recommend a good laptop for students", "expected": []}
+{"question": "Translate good morning into Spanish", "expected": []}
+{"question": "How many calories are in a banana?", "expected": []}
+{"question": "Explain the rules of chess", "expected": []}

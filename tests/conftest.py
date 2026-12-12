@@ -1,8 +1,9 @@
 """Mini bundle STIX synthetique : teste le parsing sans reseau."""
 import pytest
 
-REF = lambda eid, kind: {"source_name": "mitre-attack", "external_id": eid,
-                         "url": f"https://attack.mitre.org/{kind}/{eid}"}
+
+def REF(eid, kind):
+    return {"source_name": "mitre-attack", "external_id": eid, "url": f"https://attack.mitre.org/{kind}/{eid}"}
 
 
 @pytest.fixture

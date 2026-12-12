@@ -161,8 +161,7 @@ def attack_version(objects: list[dict]) -> str:
 def save_jsonl(techniques: list[Technique], path: Path = OUT_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        for t in techniques:
-            f.write(t.model_dump_json() + "\n")
+        f.writelines(t.model_dump_json() + "\n" for t in techniques)
 
 
 def load_jsonl(path: Path = OUT_PATH) -> list[Technique]:
