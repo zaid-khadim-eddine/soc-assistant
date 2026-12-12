@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: soc-assistant
+Version: 0.0.1
+Summary: Assistant SOC : RAG + agent sur MITRE ATT&CK
+Requires-Python: >=3.11
+Requires-Dist: requests>=2.31
+Requires-Dist: pydantic>=2.5
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
