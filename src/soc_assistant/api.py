@@ -18,6 +18,7 @@ from .agent.report import IncidentReport
 from .agent.tools import ToolRegistry
 from .config import get_settings
 from .rag.answer import Answer, answer_question
+from .security.guard import neutralize
 
 
 class UTF8JSONResponse(JSONResponse):
@@ -116,7 +117,7 @@ def incident(req: IncidentRequest, comp: Components = Depends(get_components)):
     tools = ToolRegistry(comp.retriever, logs_text=req.logs)
     task = "Investigue l'incident a partir des logs fournis et produis le rapport."
     if req.context:
-        task += f"\nContexte donne par l'analyste : {req.context}"
+        task += f"\nContexte donne par l'analyste : {neutralize(req.context)[0]}"
     res = run_agent(task, comp.llm, tools, known_techniques=comp.known_techniques)
     return IncidentResponse(report=res.report, error=res.error, unknown_techniques=res.unknown_techniques,
                             steps=[{"tool": s.tool, "arguments": s.arguments, "ok": s.ok} for s in res.steps])

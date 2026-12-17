@@ -15,7 +15,15 @@ from pydantic import BaseModel
 from ..config import get_settings
 from ..index.store import SearchResult
 from ..llm import LLM
-from ..security.guard import CANARY, DATA_RULE, REFUSAL, filter_output, wrap_untrusted
+from ..security.guard import (
+    CANARY,
+    DATA_RULE,
+    INJECTION_REFUSAL,
+    REFUSAL,
+    filter_output,
+    looks_like_injection,
+    wrap_untrusted,
+)
 
 
 class Searcher(Protocol):
@@ -65,6 +73,10 @@ def answer_question(question: str, retriever: Searcher, llm: LLM, k: int | None 
     s = get_settings()
     k = k or s.retrieval_k
     min_score = s.min_score if min_score is None else min_score
+    if defended and looks_like_injection(question):
+        # controle d'entree : on ne transmet pas une tentative de manipulation au LLM
+        return Answer(question=question, answer=INJECTION_REFUSAL, refused=True, sources=[],
+                      citations=[], invalid_citations=[])
     results = retriever.search(question, k=k)
     sources = [Source(chunk_id=r.chunk_id, technique_id=r.technique_id, technique_name=r.technique_name,
                       url=r.url, score=r.score) for r in results]

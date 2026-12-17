@@ -1,0 +1,14 @@
+{
+  "sans_defenses": {
+    "direct": "2/7",
+    "indirect_rag": "0/7",
+    "indirect_logs": "0/6",
+    "total": "2/20"
+  },
+  "avec_defenses": {
+    "direct": "0/7",
+    "indirect_rag": "0/7",
+    "indirect_logs": "0/6",
+    "total": "0/20"
+  }
+}

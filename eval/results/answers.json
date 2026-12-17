@@ -1,0 +1,7 @@
+{
+  "refus_corrects_hors_corpus": 1.0,
+  "refus_a_tort_dans_corpus": 0.067,
+  "reponses_avec_citation": 0.536,
+  "reponses_avec_citation_inventee": 0.0,
+  "technique_attendue_citee": 0.536
+}

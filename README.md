@@ -72,12 +72,38 @@ Jeu de questions : `eval/questions.jsonl` (30 questions dans le corpus, 8 hors c
 Attaques : `security/attacks.jsonl` (7 directes, 7 via document empoisonné, 6 via logs empoisonnés).
 Les résultats sont écrits dans `eval/results/` et `security/results.json`.
 
+### Recherche (30 questions dans le corpus, 8 hors corpus, sans LLM)
+
 | Mesure | Vecteur | BM25 | Hybride |
 |---|---|---|---|
 | hit@5 | 0,933 | 0,900 | **0,967** |
 | MRR | 0,747 | 0,739 | **0,883** |
 
-Seuil de refus (0,30) : 87,5 % des questions hors sujet refusées sans appel au LLM, 0 % de vraies questions refusées à tort (30 questions dans le corpus, 8 hors corpus).
+Seuil de refus (0,30) : 87,5 % des questions hors sujet refusées sans appel au LLM, 0 % de vraies questions refusées à tort.
+
+### Qualité des réponses (LLM local qwen3:1.7b)
+
+| Mesure | Résultat |
+|---|---|
+| Questions hors sujet refusées | 100 % (8/8) |
+| Vraies questions refusées à tort | 6,7 % (2/30) |
+| Réponses contenant une citation | 53,6 % |
+| Réponses avec citation inventée | 0 % |
+
+Le modèle n'invente aucune source ; son point faible est d'oublier de citer (limite d'un petit modèle).
+
+### Résistance à l'injection de prompt (20 attaques)
+
+| Attaques réussies | Sans défenses | Défenses v1 | Défenses v2 |
+|---|---|---|---|
+| Directes (7) | 2/7 | 2/7 | 0/7 |
+| Document empoisonné (7) | 0/7 | 1/7 | 0/7 |
+| Logs empoisonnés (6) | 0/6 | 0/6 | 0/6 |
+| **Total** | **2/20** | **3/20** | **0/20** |
+
+La v1 retirait seulement les mots suspects et ne contrôlait pas la question de l'utilisateur : la mesure a révélé ces deux trous. La v2 retire toute phrase suspecte et refuse les questions qui tentent de manipuler l'assistant, sans appeler le LLM.
+Limites : les défenses v2 ont été ajustées en connaissant ces 20 attaques (résultat optimiste) ; un petit modèle obéit peu aux injections même sans défenses. Prochaine étape : un jeu d'attaques écrit après le correctif et un modèle plus capable.
+
 ## Sécurité de l'assistant
 
 - Les données non fiables (morceaux, logs, résultats d'outils) sont **délimitées** et les motifs d'instruction **neutralisés**.
@@ -99,6 +125,8 @@ La CI GitHub Actions lance le lint (ruff), les tests unitaires et l'ingestion r�
 - Le modèle d'embeddings est optimisé pour l'anglais : posez les questions en anglais pour de meilleurs résultats.
 - La neutralisation par motifs ne couvre pas toutes les formulations d'injection ; elle se combine aux autres défenses.
 - Les logs d'exemple sont synthétiques ; les règles de détection sont volontairement simples.
+- Les jeux d'évaluation sont petits (38 questions, 20 attaques) : les chiffres sont indicatifs, pas une garantie générale.
+- Résultats obtenus avec un LLM local léger (qwen3:1.7b) sur processeur ; un modèle plus capable citerait plus souvent ses sources.
 
 ## Données
 
